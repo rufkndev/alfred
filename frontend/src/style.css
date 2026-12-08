@@ -100,8 +100,20 @@ a {
 
 .top-right {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   padding-right: 8px;
+}
+
+.top.with-actions {
+  grid-template-columns: 108px 1fr 108px;
+}
+
+.top-right .top-btn {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 20px;
 }
 
 .link {
@@ -153,12 +165,9 @@ a {
 
 .menu nav a.menu-small {
   padding: 8px 0;
+  margin-top: 24px;
   font-size: 17px;
   font-weight: 400;
-}
-
-.menu nav a.menu-small:nth-last-child(2) {
-  margin-top: 24px;
 }
 
 .check-row {
@@ -175,7 +184,7 @@ a {
   accent-color: var(--text);
 }
 
-/* --- вкладки и дни --- */
+/* --- вкладки --- */
 
 .tabs {
   display: flex;
@@ -199,17 +208,6 @@ a {
   background: var(--bg);
   color: var(--text);
   font-weight: 500;
-}
-
-.day-switch {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.day-label {
-  font-weight: 500;
-  text-align: center;
 }
 
 /* --- списки --- */
@@ -555,6 +553,11 @@ a {
   align-self: flex-start;
   background: var(--soft);
   white-space: normal;
+}
+
+.bubble.ai a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .typing {

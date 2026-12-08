@@ -16,9 +16,9 @@ function goBack() {
 
 <template>
   <div class="page">
-    <header class="top">
+    <header class="top" :class="{ 'with-actions': $slots.actions }">
       <button v-if="back" class="top-btn" @click="goBack">‹</button>
-      <button v-else class="top-btn" @click="menu = true">☰</button>
+      <button v-else class="top-btn" aria-label="Разделы" @click="menu = true">☰</button>
       <div class="top-title">{{ title }}</div>
       <div class="top-right">
         <slot name="right">
@@ -26,6 +26,7 @@ function goBack() {
             Память
           </router-link>
         </slot>
+        <slot name="actions" />
       </div>
     </header>
 
@@ -48,7 +49,6 @@ function goBack() {
           {{ s.title }}
         </router-link>
         <router-link to="/sections/new" class="menu-small" @click="menu = false">+ Новый раздел</router-link>
-        <router-link to="/settings" class="menu-small" @click="menu = false">Настройки</router-link>
       </nav>
     </div>
   </div>

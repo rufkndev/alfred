@@ -27,8 +27,15 @@ export const SECTIONS = [
 export const TAB_TITLES = { tasks: 'Задачи', notes: 'Заметки', mindsets: 'Установки', plan: 'План' }
 
 // Встроенные разделы + свои (ключ чата своего раздела — s<id>)
-export const allSections = () =>
-  SECTIONS.concat(state.sections.map((s) => ({ path: `/s/${s.id}`, title: s.title, chat: `s${s.id}` })))
+export function allSections() {
+  const custom = state.sections.map((s) => ({ path: `/s/${s.id}`, title: s.title, chat: `s${s.id}` }))
+  const sections = SECTIONS.concat(custom)
+  const misis = custom.find((s) => s.title.trim().replace(/\s+/g, ' ').toLowerCase() === 'ниту мисис')
+  const second = misis ?? SECTIONS.find((s) => s.chat === 'admission')
+  sections.splice(sections.indexOf(second), 1)
+  sections.splice(1, 0, second)
+  return sections
+}
 
 export const chatTitle = (chat) => allSections().find((s) => s.chat === chat)?.title
 

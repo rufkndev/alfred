@@ -5,7 +5,7 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 
-from . import ai, api, auth, push
+from . import ai, api, auth, meals, push
 from .db import Base, Session, engine
 from .models import seed
 
@@ -22,7 +22,7 @@ async def lifespan(app):
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
-for module in (auth, api, ai, push):
+for module in (auth, api, ai, meals, push):
     app.include_router(module.router)
 
 

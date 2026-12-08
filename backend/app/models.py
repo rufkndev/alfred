@@ -49,6 +49,17 @@ class Doc(Base):
     updated_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
 
+class Meal(Base):
+    __tablename__ = "meals"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    day: Mapped[dt.date] = mapped_column(Date, index=True)
+    text: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(8))  # pending | ready | failed
+    started_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True))
+    calories: Mapped[int | None]
+    protein_g: Mapped[Decimal | None] = mapped_column(Numeric(9, 1))
+
+
 class Business(Base):
     __tablename__ = "businesses"
     id: Mapped[int] = mapped_column(primary_key=True)
